@@ -10,5 +10,8 @@
     "test": "node --experimental-strip-types --test server/tests/*.test.mjs",
     "typecheck": "tsc -p server/tsconfig.json --noEmit",
     "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }
