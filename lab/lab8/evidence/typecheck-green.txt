@@ -1,0 +1,4 @@
+
+> travel-planner-lab7@0.1.0 typecheck
+> tsc -p server/tsconfig.json --noEmit
+
