@@ -1,6 +1,6 @@
 # Архитектура MVP · План поездки
 
-**Версия:** 1.0 · 21.11.2026 · **Проектное решение**, не описание уже написанного приложения.
+**Версия:** 1.1 · 29.11.2026 · Проектное решение для MVP и фактический backend срез S-1.
 **Источники:** [vision.md](vision.md) (Ц-1, БП-01–11), [product.md](product.md) (С-1–С-4), [spec.md](spec.md) (16 ФТ), [api.md](api.md), [data-model.md](data-model.md), [agents.md](agents.md).
 
 ## 1. Контекст
@@ -17,7 +17,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  UI[Frontend React + TypeScript] -->|HTTP JSON, cookie| API[Backend Node.js + TypeScript / Fastify]
+  UI[Frontend React + TypeScript] -->|HTTP JSON, cookie| API[Backend Node.js + TypeScript / node:http (S-1)]
   API --> DOMAIN[Бизнес-сервисы Trip / Place / Visit]
   DOMAIN --> REPO[Repositories]
   REPO --> SQLITE[(SQLite)]
@@ -32,7 +32,7 @@ flowchart LR
 | `server/migrations` | SQLite, миграции и ограничения | архитектор/интегратор | не меняется независимо одним агентом |
 | `tests/` | unit, integration, contract, E2E | тестировщик + владельцы блоков | не подменяет результаты описанием |
 
-**Почему:** один TypeScript по всей цепочке уменьшает несовместимость контрактов, Fastify даёт простой HTTP слой, SQLite обеспечивает атомарность без администрирования отдельной БД. Решение и альтернативы — [ADR-001](adr/001-chasti-sistemy.md), [ADR-002](adr/002-hranenie-dannyh.md).
+**Почему:** один TypeScript по всей цепочке уменьшает несовместимость контрактов, встроенный HTTP-адаптер обеспечивает текущий контракт без новых runtime-зависимостей, SQLite обеспечивает атомарность без администрирования отдельной БД. Решение и альтернативы — [ADR-004](adr/004-uchebnyi-http-adapter.md) (заменил ADR-001 для HTTP), [ADR-002](adr/002-hranenie-dannyh.md) (SQLite).
 
 ## 3. Общие контракты — утверждаются до реализации
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## 4. Архитектурные и кодовые правила
 
-- Язык **TypeScript** со `strict: true`; клиент **React**, сервер **Node.js / Fastify**, зависимости через `pnpm`, без смешивания JS и TS в продуктовом коде. Единый lint/format; имена сущностей/свойств как в [data-model.md](data-model.md).
+- Язык **TypeScript** со `strict: true`; клиент **React**, сервер **Node.js `node:http` + `node:sqlite`** (локальный S-1, ADR-004), зависимости и команды через `npm`, без смешивания JS и TS в продуктовом коде. Единый lint/format; имена сущностей/свойств как в [data-model.md](data-model.md).
 - Предлагаемая структура: `web/src/features/trips`, `web/src/features/places`, `web/src/features/visits`, `web/src/shared`; `server/src/routes`, `server/src/domain`, `server/src/repositories`; `server/migrations`; `tests/contracts`, `tests/integration`, `tests/e2e`.
 - **Тесты и критерии приёмки пишутся до реализации.** Сначала сценарии `Дано/Когда/Тогда` и проверки БП, затем код, затем доказательство запуска тестов.
 - Контроллеры тонкие; бизнес-проверки в доменных сервисах. Никаких прямых SQL из React. Не использовать локальное хранение как единственный источник истины с обещанием восстановления после обновления страницы.
@@ -87,3 +87,8 @@ STRIDE: подмена — сессионный cookie, защита генер�
 **Единственные источники контрактов:** входы и ошибка запроса `docs/api.md` (раздел «ДЗ 7»); поле `Trip.startDate/endDate` и вычисляемый `Day` в `docs/data-model.md` (раздел «ДЗ 7»); точные тестовые случаи в `docs/testing.md`. В архитектуре намеренно не повторены поля и JSON.
 
 **Запреты:** не менять существующие роуты/формат публичной ошибки, таблицы, сессии, UI, ORM, ADR и другие ФТ; не добавлять ограничение продолжительности Поездки без согласованного требования. Сначала тесты и красный запуск, потом реализация в отдельном коммите. Для ДЗ 7 один пишущий агент, затем независимый ревьюер. Архитектура всей MVP выше — план следующих этапов, не заявка на реализованный backend.
+
+
+## 9. ДЗ 8: фактический HTTP-срез S-1
+
+В отличие от доменного T-001, S-1 реализует браузерную анонимную сессию (cookie), `GET/POST /api/v1/trips`, `GET /api/v1/trips/:id`, SQLite с серверной проверкой владельца и включительные дни через `getTripDays`. Нет PATCH, Place/Visit, UI и публичного деплоя. Публичные форматы — в `docs/api.md`; условия приёмки — `tasks/T-002.md`. Встроенный HTTP/SQLite — осознанное ограничение ADR-004. Отдельная настоящая SQLite миграция — `server/migrations/001-trips.sql`; никакой таблицы Day.
