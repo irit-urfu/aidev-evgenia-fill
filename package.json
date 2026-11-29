@@ -1,0 +1,17 @@
+{
+  "name": "travel-planner-lab7",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test server/tests/*.test.mjs",
+    "typecheck": "tsc -p server/tsconfig.json --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

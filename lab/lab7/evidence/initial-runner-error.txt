@@ -1,0 +1,51 @@
+
+> travel-planner-lab7@0.1.0 test
+> node --experimental-strip-types --test server/tests/*.test.mjs
+
+TAP version 13
+# (node:730) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/typescript:62
+#         throw new ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX(error.message);
+#               ^
+# SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]:   x TypeScript parameter property is not supported in strip-only mode
+#    ,-[4:1]
+#  1 | export class InvalidTripDateRangeError extends Error {
+#  2 |   readonly code = 'INVALID_DATE_RANGE';
+#  3 |
+#  4 |   constructor(readonly field: 'startDate' | 'endDate', message: string) {
+#    :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#  5 |     super(message);
+#  6 |     this.name = 'InvalidTripDateRangeError';
+#  7 |   }
+#    `----
+#     at parseTypeScript (node:internal/modules/typescript:62:15)
+#     at processTypeScriptCode (node:internal/modules/typescript:116:42)
+#     at stripTypeScriptModuleTypes (node:internal/modules/typescript:150:10)
+#     at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:471:16)
+#     at \#translate (node:internal/modules/esm/loader:534:12)
+#     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:581:27) {
+#   code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+# }
+# Node.js v22.16.0
+# Subtest: server/tests/trip-date-range.test.mjs
+not ok 1 - server/tests/trip-date-range.test.mjs
+  ---
+  duration_ms: 157.807341
+  type: 'test'
+  location: '/mnt/data/lab7_work/aidev-evgenia-fill/server/tests/trip-date-range.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.529602
