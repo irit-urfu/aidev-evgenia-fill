@@ -52,3 +52,7 @@ npm test
 Для локального API нужны Node.js >=22.16.0 и npm. Сначала `npm ci` (при доступности npm Registry), затем `npm run check`, затем `npm start`. Сервер слушает `http://127.0.0.1:3000`; пример: `GET /api/v1/trips`, `POST /api/v1/trips`, `GET /api/v1/trips/{id}`. SQLite создаётся в `data/trips.sqlite` и не попадает в Git. Для отдельного пути БД: `SQLITE_PATH=/tmp/trips.sqlite npm start`. Используется экспериментальный `node:sqlite`; HTTPS/React ещё не подготовлены.
 
 План разработки — `docs/tasks.md`, конкретная приёмка — `tasks/T-002.md`, результаты — `lab/lab8/evidence/`. Этот этап — рабочий backend, не финальное веб-приложение.
+
+## ДЗ 9 · Места и Посещения (backend S-2)
+
+После `npm ci` запустить `npm run check` для 31 теста и проверки типов; `npm start` поднимет API на `127.0.0.1:3000`. После создания поездки через `POST /api/v1/trips` можно добавить новое Место с Посещением через `POST /api/v1/trips/{tripId}/visits` с JSON `{"date":"2026-11-07","place":{"name":"альбина"}}` или повторить с `{"date":"2026-11-07","placeId":"<uuid места>"}`. Та же cookie обязательна для всех запросов. `GET /api/v1/trips/{tripId}/places` возвращает Места, `GET /api/v1/trips/{tripId}` — дни с сохранёнными Посещениями. Миграция 002 применяется автоматически на старте. Изменение порядка/удаление, PATCH и React UI пока не реализованы.

@@ -3,6 +3,9 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { InvalidTripDateRangeError } from '../domain/invalid-trip-date-range-error.ts';
 import { InvalidTripDestinationError, InvalidTripNameError, projectTripDays, validateTripInput } from '../domain/trip.ts';
 import { SqliteTripRepository } from '../repositories/sqlite-trip-repository.ts';
+import { InvalidPlaceInputError } from '../domain/invalid-place-input-error.ts';
+import { InvalidVisitInputError } from '../domain/invalid-visit-input-error.ts';
+import { validateVisitInput } from '../domain/place-visit.ts';
 
 function sendJson(response: ServerResponse, status: number, value: unknown): void {
   response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
@@ -52,6 +55,36 @@ export function createTripServer(databasePath: string): Server {
         return;
       }
 
+      const placesMatch = /^\/api\/v1\/trips\/([0-9a-f-]{36})\/places$/.exec(path);
+      if (placesMatch && request.method === 'GET') {
+        const sessionId = sessionForRequest(request, response, repository);
+        const trip = repository.getTrip(sessionId, placesMatch[1]);
+        if (!trip) {
+          sendJson(response, 404, { error: { code: 'NOT_FOUND', message: 'Не найдено' } });
+          return;
+        }
+        sendJson(response, 200, { places: repository.listPlaces(sessionId, trip.id) });
+        return;
+      }
+
+      const visitsMatch = /^\/api\/v1\/trips\/([0-9a-f-]{36})\/visits$/.exec(path);
+      if (visitsMatch && request.method === 'POST') {
+        const sessionId = sessionForRequest(request, response, repository);
+        const trip = repository.getTrip(sessionId, visitsMatch[1]);
+        if (!trip) {
+          sendJson(response, 404, { error: { code: 'NOT_FOUND', message: 'Не найдено' } });
+          return;
+        }
+        const input = validateVisitInput(await readJson(request), trip);
+        const result = repository.createVisit(sessionId, trip.id, input);
+        if (!result) {
+          sendJson(response, 404, { error: { code: 'NOT_FOUND', message: 'Не найдено' } });
+          return;
+        }
+        sendJson(response, 201, result);
+        return;
+      }
+
       const match = /^\/api\/v1\/trips\/([0-9a-f-]{36})$/.exec(path);
       if (match && request.method === 'GET') {
         const sessionId = sessionForRequest(request, response, repository);
@@ -60,13 +93,20 @@ export function createTripServer(databasePath: string): Server {
           sendJson(response, 404, { error: { code: 'NOT_FOUND', message: 'Поездка не найдена' } });
           return;
         }
-        sendJson(response, 200, { ...trip, days: projectTripDays(trip) });
+        const visitsByDate = new Map<string, ReturnType<typeof repository.listVisits>>();
+        for (const visit of repository.listVisits(sessionId, trip.id)) {
+          const dayVisits = visitsByDate.get(visit.date) ?? [];
+          dayVisits.push(visit);
+          visitsByDate.set(visit.date, dayVisits);
+        }
+        const days = projectTripDays(trip).map(day => ({ ...day, visits: visitsByDate.get(day.date) ?? [] }));
+        sendJson(response, 200, { ...trip, days });
         return;
       }
 
       sendJson(response, 404, { error: { code: 'NOT_FOUND', message: 'Не найдено' } });
     } catch (error) {
-      if (error instanceof InvalidTripDateRangeError || error instanceof InvalidTripNameError || error instanceof InvalidTripDestinationError) {
+      if (error instanceof InvalidTripDateRangeError || error instanceof InvalidTripNameError || error instanceof InvalidTripDestinationError || error instanceof InvalidPlaceInputError || error instanceof InvalidVisitInputError) {
         sendJson(response, 422, { error: { code: error.code, message: error.message, field: error.field } });
       } else if (error instanceof SyntaxError) {
         sendJson(response, 400, { error: { code: 'INVALID_JSON', message: 'Некорректный JSON' } });
