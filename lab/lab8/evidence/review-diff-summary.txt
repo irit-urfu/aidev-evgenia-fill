@@ -1,0 +1,9 @@
+Ревью статуса тестов ДЗ 8:
+950977c: red, новые A-01...A-07 уже есть, createTripServer бросает Not implemented: T-002.
+4c8585d: green, реализация добавлена.
+Команда: git diff 950977c 4c8585d -- server/tests/trip-api.test.mjs
+Результат: пустой diff (тесты не изменены).
+Python-проверка отдельным клиентом: evidence/python-client-review.txt.
+Другой моделью этот код не рецензировался.
+
+При переносе через git am SHA могут меняться. Использовать git log --grep по сообщениям и сравнивать red-green тесты в фактической ветке.

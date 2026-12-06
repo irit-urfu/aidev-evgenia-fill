@@ -1,0 +1,1 @@
+red_green_test_diff_bytes=0

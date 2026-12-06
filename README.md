@@ -46,3 +46,9 @@ npm test
 ```
 
 Дополнительная проверка TypeScript при наличии `tsc`: `npm run typecheck`. Задания и границы — `tasks/T-000.md`, `tasks/T-001.md`; тестовые сценарии — `docs/testing.md`; журнал исполнения — `lab/lab7/report.md`.
+
+## ДЗ 8 · Реальный backend S-1
+
+Для локального API нужны Node.js >=22.16.0 и npm. Сначала `npm ci` (при доступности npm Registry), затем `npm run check`, затем `npm start`. Сервер слушает `http://127.0.0.1:3000`; пример: `GET /api/v1/trips`, `POST /api/v1/trips`, `GET /api/v1/trips/{id}`. SQLite создаётся в `data/trips.sqlite` и не попадает в Git. Для отдельного пути БД: `SQLITE_PATH=/tmp/trips.sqlite npm start`. Используется экспериментальный `node:sqlite`; HTTPS/React ещё не подготовлены.
+
+План разработки — `docs/tasks.md`, конкретная приёмка — `tasks/T-002.md`, результаты — `lab/lab8/evidence/`. Этот этап — рабочий backend, не финальное веб-приложение.
