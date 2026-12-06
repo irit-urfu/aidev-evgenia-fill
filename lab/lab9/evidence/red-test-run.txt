@@ -1,0 +1,473 @@
+
+> travel-planner-lab7@0.1.0 test
+> node --experimental-strip-types --test server/tests/*.test.mjs
+
+TAP version 13
+# (node:1126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1126) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# Subtest: T-003/T-004/T-005: места и посещения по дням
+    # Subtest: B-01: новое Место и Посещение, trim, чтение
+    not ok 1 - B-01: новое Место и Посещение, trim, чтение
+      ---
+      duration_ms: 57.179577
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:59:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:65:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:60:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:59:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-02: одно Место можно посетить дважды в день и в другой день
+    not ok 2 - B-02: одно Место можно посетить дважды в день и в другой день
+      ---
+      duration_ms: 32.553033
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:83:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:87:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:84:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:83:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-03: одинаковые названия Мест не объединяются
+    not ok 3 - B-03: одинаковые названия Мест не объединяются
+      ---
+      duration_ms: 37.288867
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:105:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:110:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:106:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:105:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-04: пустое имя отклоняется без записи
+    not ok 4 - B-04: пустое имя отклоняется без записи
+      ---
+      duration_ms: 26.784061
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:117:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:121:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:118:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:117:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-05: дата за диапазоном или невозможная дата отклоняется
+    not ok 5 - B-05: дата за диапазоном или невозможная дата отклоняется
+      ---
+      duration_ms: 28.02217
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:128:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:133:16
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:129:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:128:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-06: нельзя использовать Место из другой своей поездки
+    not ok 6 - B-06: нельзя использовать Место из другой своей поездки
+      ---
+      duration_ms: 28.750779
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:140:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:146:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:141:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:140:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-07: чужая сессия не видит Места и не пишет Посещения
+    not ok 7 - B-07: чужая сессия не видит Места и не пишет Посещения
+      ---
+      duration_ms: 21.131067
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:154:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 404
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 404
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:158:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:155:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:154:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-08: неизвестное Место возвращает 404
+    not ok 8 - B-08: неизвестное Место возвращает 404
+      ---
+      duration_ms: 20.458899
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:165:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 404
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 404
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:169:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:166:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:165:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-09: нельзя одновременно передать place и placeId или ни одного
+    not ok 9 - B-09: нельзя одновременно передать place и placeId или ни одного
+      ---
+      duration_ms: 24.245458
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:174:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:182:16
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:175:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:174:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-10: сбой SQLite при INSERT visit откатывает новое Место
+    not ok 10 - B-10: сбой SQLite при INSERT visit откатывает новое Место
+      ---
+      duration_ms: 23.741782
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:189:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 500
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 500
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:196:16
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:190:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:189:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-11: повторное открытие SQLite сохраняет Место и Посещение
+    not ok 11 - B-11: повторное открытие SQLite сохраняет Место и Посещение
+      ---
+      duration_ms: 17.164503
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:208:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:212:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:209:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:208:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B-12: нестроковый адрес и повреждённый JSON
+    not ok 12 - B-12: нестроковый адрес и повреждённый JSON
+      ---
+      duration_ms: 18.834527
+      type: 'test'
+      location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:224:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        501 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 501
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:228:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:25:5)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:225:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:224:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..12
+not ok 1 - T-003/T-004/T-005: места и посещения по дням
+  ---
+  duration_ms: 339.131469
+  type: 'test'
+  location: '/mnt/data/lab9_work/server/tests/places-visits-api.test.mjs:58:1'
+  failureType: 'subtestsFailed'
+  error: '12 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:1127) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1127) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-002: backend поездки в анонимной сессии
+    # Subtest: A-01: создаёт поездку и показывает все дни в своей сессии
+    ok 1 - A-01: создаёт поездку и показывает все дни в своей сессии
+      ---
+      duration_ms: 59.063159
+      type: 'test'
+      ...
+    # Subtest: A-02: две поездки доступны в списке и после повторного запроса
+    ok 2 - A-02: две поездки доступны в списке и после повторного запроса
+      ---
+      duration_ms: 32.098234
+      type: 'test'
+      ...
+    # Subtest: A-03: другая сессия не получает чужие поездки
+    ok 3 - A-03: другая сессия не получает чужие поездки
+      ---
+      duration_ms: 30.395531
+      type: 'test'
+      ...
+    # Subtest: A-04: пустое имя и обратные даты не записываются
+    ok 4 - A-04: пустое имя и обратные даты не записываются
+      ---
+      duration_ms: 26.286438
+      type: 'test'
+      ...
+    # Subtest: A-05: однодневная поездка содержит один день
+    ok 5 - A-05: однодневная поездка содержит один день
+      ---
+      duration_ms: 24.536398
+      type: 'test'
+      ...
+    # Subtest: A-06: данные остаются в файле SQLite после переподключения
+    ok 6 - A-06: данные остаются в файле SQLite после переподключения
+      ---
+      duration_ms: 25.79591
+      type: 'test'
+      ...
+    # Subtest: A-07: невалидный JSON возвращает 400
+    ok 7 - A-07: невалидный JSON возвращает 400
+      ---
+      duration_ms: 17.478477
+      type: 'test'
+      ...
+    1..7
+ok 2 - T-002: backend поездки в анонимной сессии
+  ---
+  duration_ms: 218.022434
+  type: 'test'
+  ...
+# (node:1128) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: getTripDays — FR-2.2, FR-2.6
+    # Subtest: TC-01: возвращает все три Дня включительно
+    ok 1 - TC-01: возвращает все три Дня включительно
+      ---
+      duration_ms: 2.109211
+      type: 'test'
+      ...
+    # Subtest: TC-02: начальная дата равна конечной
+    ok 2 - TC-02: начальная дата равна конечной
+      ---
+      duration_ms: 0.178427
+      type: 'test'
+      ...
+    # Subtest: TC-03: переход на новый месяц
+    ok 3 - TC-03: переход на новый месяц
+      ---
+      duration_ms: 0.165327
+      type: 'test'
+      ...
+    # Subtest: TC-04: переход на новый год
+    ok 4 - TC-04: переход на новый год
+      ---
+      duration_ms: 0.218467
+      type: 'test'
+      ...
+    # Subtest: TC-05: 29 февраля в високосный год
+    ok 5 - TC-05: 29 февраля в високосный год
+      ---
+      duration_ms: 0.268411
+      type: 'test'
+      ...
+    # Subtest: TC-06: отклоняет обратный диапазон с указанным полем и текстом
+    ok 6 - TC-06: отклоняет обратный диапазон с указанным полем и текстом
+      ---
+      duration_ms: 0.437944
+      type: 'test'
+      ...
+    # Subtest: TC-07: отклоняет невозможную дату 30 февраля
+    ok 7 - TC-07: отклоняет невозможную дату 30 февраля
+      ---
+      duration_ms: 0.292437
+      type: 'test'
+      ...
+    # Subtest: TC-08: требует двузначный день в YYYY-MM-DD
+    ok 8 - TC-08: требует двузначный день в YYYY-MM-DD
+      ---
+      duration_ms: 0.324665
+      type: 'test'
+      ...
+    # Subtest: TC-09: отклоняет пустую начальную дату
+    ok 9 - TC-09: отклоняет пустую начальную дату
+      ---
+      duration_ms: 0.518104
+      type: 'test'
+      ...
+    # Subtest: TC-10: на смене года не меняет календарную дату из-за часового пояса
+    ok 10 - TC-10: на смене года не меняет календарную дату из-за часового пояса
+      ---
+      duration_ms: 1.802171
+      type: 'test'
+      ...
+    1..10
+ok 3 - getTripDays — FR-2.2, FR-2.6
+  ---
+  duration_ms: 7.947771
+  type: 'suite'
+  ...
+1..3
+# tests 31
+# suites 1
+# pass 18
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 527.518013
