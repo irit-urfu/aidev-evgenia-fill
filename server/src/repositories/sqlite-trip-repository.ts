@@ -3,7 +3,9 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { Trip, TripInput } from '../domain/trip.ts';
-import type { Place, PlaceInput, Visit, VisitInput } from '../domain/place-visit.ts';
+import type { Place, PlaceInput, Visit, VisitInput, VisitView } from '../domain/place-visit.ts';
+import { InvalidVisitOrderError } from '../domain/invalid-visit-order-error.ts';
+import { TripDatesConflictError } from '../domain/trip-dates-conflict-error.ts';
 
 interface TripRow {
   id: string;
@@ -18,6 +20,12 @@ interface PlaceRow {
   trip_id: string;
   name: string;
   address: string | null;
+}
+
+interface VisitViewRow extends VisitRow {
+  trip_id: string;
+  place_name: string;
+  place_address: string | null;
 }
 
 interface VisitRow {
@@ -38,6 +46,10 @@ function toPlace(row: PlaceRow): Place {
 
 function toVisit(row: VisitRow): Visit {
   return { id: row.id, placeId: row.place_id, date: row.date, position: row.position };
+}
+
+function toVisitView(row: VisitViewRow): VisitView {
+  return { ...toVisit(row), place: toPlace({ id: row.place_id, trip_id: row.trip_id, name: row.place_name, address: row.place_address }) };
 }
 
 function toTrip(row: TripRow): Trip {
@@ -141,6 +153,99 @@ export class SqliteTripRepository {
         .run(visit.id, tripId, place.id, input.date, String(visit.position));
       this.database.exec('COMMIT');
       return { place, visit };
+    } catch (error) {
+      this.database.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  listDayVisits(sessionId: string, tripId: string, date: string): VisitView[] {
+    const rows = this.database.prepare(`
+      SELECT v.id, v.trip_id, v.place_id, v.date, v.position,
+        p.name AS place_name, p.address AS place_address
+      FROM visits v JOIN places p ON v.place_id = p.id AND v.trip_id = p.trip_id
+      JOIN trips t ON v.trip_id = t.id
+      WHERE t.session_id = ? AND t.id = ? AND v.date = ? ORDER BY v.position
+    `).all(sessionId, tripId, date) as VisitViewRow[];
+    return rows.map(toVisitView);
+  }
+
+  reorderVisits(sessionId: string, tripId: string, date: string, ids: unknown): VisitView[] {
+    this.database.exec('BEGIN IMMEDIATE');
+    try {
+      const existing = this.listDayVisits(sessionId, tripId, date);
+      if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string') || ids.length !== existing.length ||
+        new Set(ids).size !== existing.length || ids.some(id => !existing.some(visit => visit.id === id))) {
+        throw new InvalidVisitOrderError();
+      }
+      const offset = existing.length + 1;
+      for (const [index, visit] of existing.entries()) {
+        this.database.prepare('UPDATE visits SET position = ? WHERE id = ?')
+          .run(String(offset + index), visit.id);
+      }
+      for (const [index, id] of ids.entries()) {
+        this.database.prepare('UPDATE visits SET position = ? WHERE id = ?')
+          .run(String(index + 1), id);
+      }
+      const result = this.listDayVisits(sessionId, tripId, date);
+      this.database.exec('COMMIT');
+      return result;
+    } catch (error) {
+      this.database.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  deleteVisit(sessionId: string, tripId: string, visitId: string): boolean {
+    this.database.exec('BEGIN IMMEDIATE');
+    try {
+      const row = this.database.prepare(`
+        SELECT v.date, v.position FROM visits v JOIN trips t ON v.trip_id = t.id
+        WHERE v.id = ? AND v.trip_id = ? AND t.session_id = ?
+      `).get(visitId, tripId, sessionId) as { date: string; position: number } | undefined;
+      if (!row) {
+        this.database.exec('ROLLBACK');
+        return false;
+      }
+      this.database.prepare('DELETE FROM visits WHERE id = ?').run(visitId);
+      const remaining = this.database.prepare(`
+        SELECT id FROM visits WHERE trip_id = ? AND date = ? AND position > ? ORDER BY position
+      `).all(tripId, row.date, String(row.position)) as { id: string }[];
+      for (const [index, item] of remaining.entries()) {
+        this.database.prepare('UPDATE visits SET position = ? WHERE id = ?')
+          .run(String(row.position + index), item.id);
+      }
+      this.database.exec('COMMIT');
+      return true;
+    } catch (error) {
+      this.database.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  updateTrip(sessionId: string, id: string, input: TripInput): Trip | null {
+    this.database.exec('BEGIN IMMEDIATE');
+    try {
+      const old = this.getTrip(sessionId, id);
+      if (!old) {
+        this.database.exec('ROLLBACK');
+        return null;
+      }
+      const affected = this.database.prepare(`
+        SELECT v.date, p.name AS placeName FROM visits v
+        JOIN places p ON v.place_id = p.id AND v.trip_id = p.trip_id
+        WHERE v.trip_id = ? AND (v.date < ? OR v.date > ?)
+        ORDER BY v.date, v.position
+      `).all(id, input.startDate, input.endDate) as { date: string; placeName: string }[];
+      if (affected.length) {
+        throw new TripDatesConflictError(affected);
+      }
+      this.database.prepare(`
+        UPDATE trips SET name = ?, destination = ?, start_date = ?, end_date = ?
+        WHERE id = ? AND session_id = ?
+      `).run(input.name, input.destination ?? '', input.startDate, input.endDate, id, sessionId);
+      this.database.exec('COMMIT');
+      return { id, ...input };
     } catch (error) {
       this.database.exec('ROLLBACK');
       throw error;
