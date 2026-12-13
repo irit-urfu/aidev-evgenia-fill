@@ -1,0 +1,311 @@
+
+> travel-planner-lab7@0.1.0 test
+> node --experimental-strip-types --test server/tests/*.test.mjs
+
+TAP version 13
+# (node:3701) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3701) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-006/T-007/T-008: MVP завершение
+    # Subtest: C-01: GET дня показывает визиты в позиции и пустой день
+    ok 1 - C-01: GET дня показывает визиты в позиции и пустой день
+      ---
+      duration_ms: 150.313681
+      type: 'test'
+      ...
+    # Subtest: C-02: PUT меняет только один день и сохраняет порядок после чтения
+    ok 2 - C-02: PUT меняет только один день и сохраняет порядок после чтения
+      ---
+      duration_ms: 93.644383
+      type: 'test'
+      ...
+    # Subtest: C-03: неполный, повторяющийся и чужой набор ID отклоняется без записи
+    ok 3 - C-03: неполный, повторяющийся и чужой набор ID отклоняется без записи
+      ---
+      duration_ms: 126.907816
+      type: 'test'
+      ...
+    # Subtest: C-04: чужая поездка не позволяет GET и PUT порядка, неверная дата отклоняется
+    ok 4 - C-04: чужая поездка не позволяет GET и PUT порядка, неверная дата отклоняется
+      ---
+      duration_ms: 83.094703
+      type: 'test'
+      ...
+    # Subtest: C-05: DELETE удаляет лишь один повтор, Place остаётся
+    ok 5 - C-05: DELETE удаляет лишь один повтор, Place остаётся
+      ---
+      duration_ms: 87.450998
+      type: 'test'
+      ...
+    # Subtest: C-06: удаление середины уплотняет позиции, соседний день не меняется
+    ok 6 - C-06: удаление середины уплотняет позиции, соседний день не меняется
+      ---
+      duration_ms: 122.685921
+      type: 'test'
+      ...
+    # Subtest: C-07: DELETE неизвестного или чужого посещения → одинаковый 404
+    ok 7 - C-07: DELETE неизвестного или чужого посещения → одинаковый 404
+      ---
+      duration_ms: 84.181565
+      type: 'test'
+      ...
+    # Subtest: C-08: PATCH меняет название и направление, не теряя визитов
+    ok 8 - C-08: PATCH меняет название и направление, не теряя визитов
+      ---
+      duration_ms: 88.269744
+      type: 'test'
+      ...
+    # Subtest: C-09: PATCH корректно расширяет и сокращает свободный диапазон
+    ok 9 - C-09: PATCH корректно расширяет и сокращает свободный диапазон
+      ---
+      duration_ms: 73.074685
+      type: 'test'
+      ...
+    # Subtest: C-10: PATCH конфликт перечисляет посещения и не меняет поездку
+    ok 10 - C-10: PATCH конфликт перечисляет посещения и не меняет поездку
+      ---
+      duration_ms: 83.825155
+      type: 'test'
+      ...
+    # Subtest: C-11: PATCH некорректное имя и обратные даты возвращают 422 без изменения
+    ok 11 - C-11: PATCH некорректное имя и обратные даты возвращают 422 без изменения
+      ---
+      duration_ms: 37.916731
+      type: 'test'
+      ...
+    # Subtest: C-12: чужой PATCH недоступен, после рестарта данные не потеряны
+    ok 12 - C-12: чужой PATCH недоступен, после рестарта данные не потеряны
+      ---
+      duration_ms: 40.42202
+      type: 'test'
+      ...
+    # Subtest: C-13: локальный браузерный UI доступен по / и отдаёт нужные ресурсы
+    ok 13 - C-13: локальный браузерный UI доступен по / и отдаёт нужные ресурсы
+      ---
+      duration_ms: 27.341409
+      type: 'test'
+      ...
+    # Subtest: C-14: несуществующий статический путь не отдаёт секреты/API
+    ok 14 - C-14: несуществующий статический путь не отдаёт секреты/API
+      ---
+      duration_ms: 24.526797
+      type: 'test'
+      ...
+    1..14
+ok 1 - T-006/T-007/T-008: MVP завершение
+  ---
+  duration_ms: 1129.10958
+  type: 'test'
+  ...
+# (node:3702) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3702) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# Subtest: T-003/T-004/T-005: места и посещения по дням
+    # Subtest: B-01: новое Место и Посещение, trim, чтение
+    ok 1 - B-01: новое Место и Посещение, trim, чтение
+      ---
+      duration_ms: 144.185993
+      type: 'test'
+      ...
+    # Subtest: B-02: одно Место можно посетить дважды в день и в другой день
+    ok 2 - B-02: одно Место можно посетить дважды в день и в другой день
+      ---
+      duration_ms: 109.25675
+      type: 'test'
+      ...
+    # Subtest: B-03: одинаковые названия Мест не объединяются
+    ok 3 - B-03: одинаковые названия Мест не объединяются
+      ---
+      duration_ms: 94.510327
+      type: 'test'
+      ...
+    # Subtest: B-04: пустое имя отклоняется без записи
+    ok 4 - B-04: пустое имя отклоняется без записи
+      ---
+      duration_ms: 61.796145
+      type: 'test'
+      ...
+    # Subtest: B-05: дата за диапазоном или невозможная дата отклоняется
+    ok 5 - B-05: дата за диапазоном или невозможная дата отклоняется
+      ---
+      duration_ms: 68.70317
+      type: 'test'
+      ...
+    # Subtest: B-06: нельзя использовать Место из другой своей поездки
+    ok 6 - B-06: нельзя использовать Место из другой своей поездки
+      ---
+      duration_ms: 67.344693
+      type: 'test'
+      ...
+    # Subtest: B-07: чужая сессия не видит Места и не пишет Посещения
+    ok 7 - B-07: чужая сессия не видит Места и не пишет Посещения
+      ---
+      duration_ms: 69.425066
+      type: 'test'
+      ...
+    # Subtest: B-08: неизвестное Место возвращает 404
+    ok 8 - B-08: неизвестное Место возвращает 404
+      ---
+      duration_ms: 50.496655
+      type: 'test'
+      ...
+    # Subtest: B-09: нельзя одновременно передать place и placeId или ни одного
+    ok 9 - B-09: нельзя одновременно передать place и placeId или ни одного
+      ---
+      duration_ms: 58.93733
+      type: 'test'
+      ...
+    # Subtest: B-10: сбой SQLite при INSERT visit откатывает новое Место
+    ok 10 - B-10: сбой SQLite при INSERT visit откатывает новое Место
+      ---
+      duration_ms: 83.550091
+      type: 'test'
+      ...
+    # Subtest: B-11: повторное открытие SQLite сохраняет Место и Посещение
+    ok 11 - B-11: повторное открытие SQLite сохраняет Место и Посещение
+      ---
+      duration_ms: 51.991913
+      type: 'test'
+      ...
+    # Subtest: B-12: нестроковый адрес и повреждённый JSON
+    ok 12 - B-12: нестроковый адрес и повреждённый JSON
+      ---
+      duration_ms: 51.580858
+      type: 'test'
+      ...
+    1..12
+ok 2 - T-003/T-004/T-005: места и посещения по дням
+  ---
+  duration_ms: 916.713349
+  type: 'test'
+  ...
+# (node:3708) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-002: backend поездки в анонимной сессии
+    # Subtest: A-01: создаёт поездку и показывает все дни в своей сессии
+    ok 1 - A-01: создаёт поездку и показывает все дни в своей сессии
+      ---
+      duration_ms: 124.687063
+      type: 'test'
+      ...
+    # Subtest: A-02: две поездки доступны в списке и после повторного запроса
+    ok 2 - A-02: две поездки доступны в списке и после повторного запроса
+      ---
+      duration_ms: 88.082006
+      type: 'test'
+      ...
+    # Subtest: A-03: другая сессия не получает чужие поездки
+    ok 3 - A-03: другая сессия не получает чужие поездки
+      ---
+      duration_ms: 77.573917
+      type: 'test'
+      ...
+    # Subtest: A-04: пустое имя и обратные даты не записываются
+    ok 4 - A-04: пустое имя и обратные даты не записываются
+      ---
+      duration_ms: 69.673934
+      type: 'test'
+      ...
+    # Subtest: A-05: однодневная поездка содержит один день
+    ok 5 - A-05: однодневная поездка содержит один день
+      ---
+      duration_ms: 73.723211
+      type: 'test'
+      ...
+    # Subtest: A-06: данные остаются в файле SQLite после переподключения
+    ok 6 - A-06: данные остаются в файле SQLite после переподключения
+      ---
+      duration_ms: 59.778503
+      type: 'test'
+      ...
+    # Subtest: A-07: невалидный JSON возвращает 400
+    ok 7 - A-07: невалидный JSON возвращает 400
+      ---
+      duration_ms: 49.257577
+      type: 'test'
+      ...
+    1..7
+ok 3 - T-002: backend поездки в анонимной сессии
+  ---
+  duration_ms: 546.617169
+  type: 'test'
+  ...
+# (node:3734) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: getTripDays — FR-2.2, FR-2.6
+    # Subtest: TC-01: возвращает все три Дня включительно
+    ok 1 - TC-01: возвращает все три Дня включительно
+      ---
+      duration_ms: 3.210198
+      type: 'test'
+      ...
+    # Subtest: TC-02: начальная дата равна конечной
+    ok 2 - TC-02: начальная дата равна конечной
+      ---
+      duration_ms: 0.284785
+      type: 'test'
+      ...
+    # Subtest: TC-03: переход на новый месяц
+    ok 3 - TC-03: переход на новый месяц
+      ---
+      duration_ms: 0.197326
+      type: 'test'
+      ...
+    # Subtest: TC-04: переход на новый год
+    ok 4 - TC-04: переход на новый год
+      ---
+      duration_ms: 0.35491
+      type: 'test'
+      ...
+    # Subtest: TC-05: 29 февраля в високосный год
+    ok 5 - TC-05: 29 февраля в високосный год
+      ---
+      duration_ms: 0.284842
+      type: 'test'
+      ...
+    # Subtest: TC-06: отклоняет обратный диапазон с указанным полем и текстом
+    ok 6 - TC-06: отклоняет обратный диапазон с указанным полем и текстом
+      ---
+      duration_ms: 1.528725
+      type: 'test'
+      ...
+    # Subtest: TC-07: отклоняет невозможную дату 30 февраля
+    ok 7 - TC-07: отклоняет невозможную дату 30 февраля
+      ---
+      duration_ms: 0.236453
+      type: 'test'
+      ...
+    # Subtest: TC-08: требует двузначный день в YYYY-MM-DD
+    ok 8 - TC-08: требует двузначный день в YYYY-MM-DD
+      ---
+      duration_ms: 0.207938
+      type: 'test'
+      ...
+    # Subtest: TC-09: отклоняет пустую начальную дату
+    ok 9 - TC-09: отклоняет пустую начальную дату
+      ---
+      duration_ms: 0.889227
+      type: 'test'
+      ...
+    # Subtest: TC-10: на смене года не меняет календарную дату из-за часового пояса
+    ok 10 - TC-10: на смене года не меняет календарную дату из-за часового пояса
+      ---
+      duration_ms: 0.705664
+      type: 'test'
+      ...
+    1..10
+ok 4 - getTripDays — FR-2.2, FR-2.6
+  ---
+  duration_ms: 10.181981
+  type: 'suite'
+  ...
+1..4
+# tests 46
+# suites 1
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1376.426188

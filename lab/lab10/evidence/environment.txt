@@ -1,0 +1,6 @@
+Node v22.16.0
+npm 10.9.2
+TypeScript global Version 5.8.3
+Before changes: npm test 31/31 pass; tsc -p server/tsconfig.json --noEmit exit 0.
+npm ci --offline failed: ENOTCACHED typescript-7.0.2.tgz; npm Registry not accessible in this container.
+Final checked commands: npm run check (typecheck + UI syntax + tests), python browser-acceptance.py, timezone tests; output preserved.
