@@ -1,0 +1,361 @@
+TAP version 13
+# (node:873) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:873) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-006/T-007/T-008: MVP завершение
+    # Subtest: C-01: GET дня показывает визиты в позиции и пустой день
+    not ok 1 - C-01: GET дня показывает визиты в позиции и пустой день
+      ---
+      duration_ms: 112.846095
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:45:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:50:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:45:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-02: PUT меняет только один день и сохраняет порядок после чтения
+    not ok 2 - C-02: PUT меняет только один день и сохраняет порядок после чтения
+      ---
+      duration_ms: 84.978822
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:57:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:64:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:57:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-03: неполный, повторяющийся и чужой набор ID отклоняется без записи
+    not ok 3 - C-03: неполный, повторяющийся и чужой набор ID отклоняется без записи
+      ---
+      duration_ms: 56.31402
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:71:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:78:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:71:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-04: чужая поездка не позволяет GET и PUT порядка, неверная дата отклоняется
+    not ok 4 - C-04: чужая поездка не позволяет GET и PUT порядка, неверная дата отклоняется
+      ---
+      duration_ms: 50.015672
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:85:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:93:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:85:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-05: DELETE удаляет лишь один повтор, Place остаётся
+    not ok 5 - C-05: DELETE удаляет лишь один повтор, Place остаётся
+      ---
+      duration_ms: 48.571092
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:97:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 204
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 204
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:102:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:97:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-06: удаление середины уплотняет позиции, соседний день не меняется
+    not ok 6 - C-06: удаление середины уплотняет позиции, соседний день не меняется
+      ---
+      duration_ms: 96.579844
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:109:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 204
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 204
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:115:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:109:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-07: DELETE неизвестного или чужого посещения → одинаковый 404
+    not ok 7 - C-07: DELETE неизвестного или чужого посещения → одинаковый 404
+      ---
+      duration_ms: 46.865785
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:122:11'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'length')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:128:105
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:122:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-08: PATCH меняет название и направление, не теряя визитов
+    not ok 8 - C-08: PATCH меняет название и направление, не теряя визитов
+      ---
+      duration_ms: 48.627492
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:131:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:135:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:131:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-09: PATCH корректно расширяет и сокращает свободный диапазон
+    not ok 9 - C-09: PATCH корректно расширяет и сокращает свободный диапазон
+      ---
+      duration_ms: 57.761348
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:142:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:145:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:142:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-10: PATCH конфликт перечисляет посещения и не меняет поездку
+    not ok 10 - C-10: PATCH конфликт перечисляет посещения и не меняет поездку
+      ---
+      duration_ms: 52.341739
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:153:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:158:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:153:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-11: PATCH некорректное имя и обратные даты возвращают 422 без изменения
+    not ok 11 - C-11: PATCH некорректное имя и обратные даты возвращают 422 без изменения
+      ---
+      duration_ms: 65.137393
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:169:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 422
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 422
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:173:14
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:169:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-12: чужой PATCH недоступен, после рестарта данные не потеряны
+    not ok 12 - C-12: чужой PATCH недоступен, после рестарта данные не потеряны
+      ---
+      duration_ms: 66.299533
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:178:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:182:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:178:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-13: локальный браузерный UI доступен по / и отдаёт нужные ресурсы
+    not ok 13 - C-13: локальный браузерный UI доступен по / и отдаёт нужные ресурсы
+      ---
+      duration_ms: 40.453545
+      type: 'test'
+      location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:191:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:193:12
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async withServer (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:17:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:191:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: C-14: несуществующий статический путь не отдаёт секреты/API
+    ok 14 - C-14: несуществующий статический путь не отдаёт секреты/API
+      ---
+      duration_ms: 110.230692
+      type: 'test'
+      ...
+    1..14
+not ok 1 - T-006/T-007/T-008: MVP завершение
+  ---
+  duration_ms: 941.8256
+  type: 'test'
+  location: '/mnt/data/lab10_work/aidev-evgenia-fill/server/tests/mvp-completion.test.mjs:44:1'
+  failureType: 'subtestsFailed'
+  error: '13 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 15
+# suites 0
+# pass 1
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1249.153445
