@@ -1,0 +1,92 @@
+TAP version 13
+# (node:1674) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1674) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# Subtest: T-003/T-004/T-005: места и посещения по дням
+    # Subtest: B-01: новое Место и Посещение, trim, чтение
+    ok 1 - B-01: новое Место и Посещение, trim, чтение
+      ---
+      duration_ms: 67.757239
+      type: 'test'
+      ...
+    # Subtest: B-02: одно Место можно посетить дважды в день и в другой день
+    ok 2 - B-02: одно Место можно посетить дважды в день и в другой день
+      ---
+      duration_ms: 33.937753
+      type: 'test'
+      ...
+    # Subtest: B-03: одинаковые названия Мест не объединяются
+    ok 3 - B-03: одинаковые названия Мест не объединяются
+      ---
+      duration_ms: 24.756807
+      type: 'test'
+      ...
+    # Subtest: B-04: пустое имя отклоняется без записи
+    ok 4 - B-04: пустое имя отклоняется без записи
+      ---
+      duration_ms: 19.990206
+      type: 'test'
+      ...
+    # Subtest: B-05: дата за диапазоном или невозможная дата отклоняется
+    ok 5 - B-05: дата за диапазоном или невозможная дата отклоняется
+      ---
+      duration_ms: 24.011524
+      type: 'test'
+      ...
+    # Subtest: B-06: нельзя использовать Место из другой своей поездки
+    ok 6 - B-06: нельзя использовать Место из другой своей поездки
+      ---
+      duration_ms: 26.702323
+      type: 'test'
+      ...
+    # Subtest: B-07: чужая сессия не видит Места и не пишет Посещения
+    ok 7 - B-07: чужая сессия не видит Места и не пишет Посещения
+      ---
+      duration_ms: 19.155684
+      type: 'test'
+      ...
+    # Subtest: B-08: неизвестное Место возвращает 404
+    ok 8 - B-08: неизвестное Место возвращает 404
+      ---
+      duration_ms: 17.150072
+      type: 'test'
+      ...
+    # Subtest: B-09: нельзя одновременно передать place и placeId или ни одного
+    ok 9 - B-09: нельзя одновременно передать place и placeId или ни одного
+      ---
+      duration_ms: 18.162785
+      type: 'test'
+      ...
+    # Subtest: B-10: сбой SQLite при INSERT visit откатывает новое Место
+    ok 10 - B-10: сбой SQLite при INSERT visit откатывает новое Место
+      ---
+      duration_ms: 27.121039
+      type: 'test'
+      ...
+    # Subtest: B-11: повторное открытие SQLite сохраняет Место и Посещение
+    ok 11 - B-11: повторное открытие SQLite сохраняет Место и Посещение
+      ---
+      duration_ms: 23.967528
+      type: 'test'
+      ...
+    # Subtest: B-12: нестроковый адрес и повреждённый JSON
+    ok 12 - B-12: нестроковый адрес и повреждённый JSON
+      ---
+      duration_ms: 20.078387
+      type: 'test'
+      ...
+    1..12
+ok 1 - T-003/T-004/T-005: места и посещения по дням
+  ---
+  duration_ms: 326.616933
+  type: 'test'
+  ...
+1..1
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 461.181418

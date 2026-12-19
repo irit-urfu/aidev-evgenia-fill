@@ -1,0 +1,143 @@
+
+> travel-planner-lab7@0.1.0 check
+> npm run typecheck && npm test
+
+
+> travel-planner-lab7@0.1.0 typecheck
+> tsc -p server/tsconfig.json --noEmit
+
+
+> travel-planner-lab7@0.1.0 test
+> node --experimental-strip-types --test server/tests/*.test.mjs
+
+TAP version 13
+# (node:789) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:789) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-002: backend поездки в анонимной сессии
+    # Subtest: A-01: создаёт поездку и показывает все дни в своей сессии
+    ok 1 - A-01: создаёт поездку и показывает все дни в своей сессии
+      ---
+      duration_ms: 50.12676
+      type: 'test'
+      ...
+    # Subtest: A-02: две поездки доступны в списке и после повторного запроса
+    ok 2 - A-02: две поездки доступны в списке и после повторного запроса
+      ---
+      duration_ms: 20.040269
+      type: 'test'
+      ...
+    # Subtest: A-03: другая сессия не получает чужие поездки
+    ok 3 - A-03: другая сессия не получает чужие поездки
+      ---
+      duration_ms: 21.244333
+      type: 'test'
+      ...
+    # Subtest: A-04: пустое имя и обратные даты не записываются
+    ok 4 - A-04: пустое имя и обратные даты не записываются
+      ---
+      duration_ms: 14.807168
+      type: 'test'
+      ...
+    # Subtest: A-05: однодневная поездка содержит один день
+    ok 5 - A-05: однодневная поездка содержит один день
+      ---
+      duration_ms: 19.84467
+      type: 'test'
+      ...
+    # Subtest: A-06: данные остаются в файле SQLite после переподключения
+    ok 6 - A-06: данные остаются в файле SQLite после переподключения
+      ---
+      duration_ms: 15.314107
+      type: 'test'
+      ...
+    # Subtest: A-07: невалидный JSON возвращает 400
+    ok 7 - A-07: невалидный JSON возвращает 400
+      ---
+      duration_ms: 12.405857
+      type: 'test'
+      ...
+    1..7
+ok 1 - T-002: backend поездки в анонимной сессии
+  ---
+  duration_ms: 155.468978
+  type: 'test'
+  ...
+# (node:790) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: getTripDays — FR-2.2, FR-2.6
+    # Subtest: TC-01: возвращает все три Дня включительно
+    ok 1 - TC-01: возвращает все три Дня включительно
+      ---
+      duration_ms: 2.567865
+      type: 'test'
+      ...
+    # Subtest: TC-02: начальная дата равна конечной
+    ok 2 - TC-02: начальная дата равна конечной
+      ---
+      duration_ms: 0.131236
+      type: 'test'
+      ...
+    # Subtest: TC-03: переход на новый месяц
+    ok 3 - TC-03: переход на новый месяц
+      ---
+      duration_ms: 0.105979
+      type: 'test'
+      ...
+    # Subtest: TC-04: переход на новый год
+    ok 4 - TC-04: переход на новый год
+      ---
+      duration_ms: 0.188442
+      type: 'test'
+      ...
+    # Subtest: TC-05: 29 февраля в високосный год
+    ok 5 - TC-05: 29 февраля в високосный год
+      ---
+      duration_ms: 0.179158
+      type: 'test'
+      ...
+    # Subtest: TC-06: отклоняет обратный диапазон с указанным полем и текстом
+    ok 6 - TC-06: отклоняет обратный диапазон с указанным полем и текстом
+      ---
+      duration_ms: 0.803614
+      type: 'test'
+      ...
+    # Subtest: TC-07: отклоняет невозможную дату 30 февраля
+    ok 7 - TC-07: отклоняет невозможную дату 30 февраля
+      ---
+      duration_ms: 0.233109
+      type: 'test'
+      ...
+    # Subtest: TC-08: требует двузначный день в YYYY-MM-DD
+    ok 8 - TC-08: требует двузначный день в YYYY-MM-DD
+      ---
+      duration_ms: 1.346727
+      type: 'test'
+      ...
+    # Subtest: TC-09: отклоняет пустую начальную дату
+    ok 9 - TC-09: отклоняет пустую начальную дату
+      ---
+      duration_ms: 0.246269
+      type: 'test'
+      ...
+    # Subtest: TC-10: на смене года не меняет календарную дату из-за часового пояса
+    ok 10 - TC-10: на смене года не меняет календарную дату из-за часового пояса
+      ---
+      duration_ms: 0.661951
+      type: 'test'
+      ...
+    1..10
+ok 2 - getTripDays — FR-2.2, FR-2.6
+  ---
+  duration_ms: 7.807451
+  type: 'suite'
+  ...
+1..2
+# tests 18
+# suites 1
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 321.849024

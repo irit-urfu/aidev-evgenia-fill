@@ -1,0 +1,4 @@
+Independent Python datetime oracle, seed=67
+Valid calendar cases: 67
+Invalid input cases: 6
+Mismatches: 0

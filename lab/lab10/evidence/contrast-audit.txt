@@ -1,0 +1,6 @@
+primary text on paper: 12.09:1
+secondary text on card: 4.96:1
+primary button text: 5.33:1
+teal label: 6.01:1
+link on paper: 4.53:1
+Selected text contrast pairs: PASS (not a full WCAG audit)

@@ -1,0 +1,6 @@
+Команда: git diff --exit-code abbe3a9 d946ddb -- server/tests/places-visits-api.test.mjs
+Результат: exit 0, тесты B-01–B-12 идентичны в красном и зелёном коммитах
+Команда: git diff --name-only abbe3a9 d946ddb -- server/tests
+Команда: git log --oneline -2
+d946ddb lab9: implement places and visits epic with SQLite transactions
+abbe3a9 lab9: plan places epic and commit failing acceptance tests
