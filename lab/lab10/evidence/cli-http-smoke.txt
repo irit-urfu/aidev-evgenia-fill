@@ -1,0 +1,6 @@
+npm start: GET / -> HTTP 200, page ПУНКТИР: PASS
+GET /app.js -> HTTP 200 (javascript): PASS
+GET /style.css -> HTTP 200 (css): PASS
+GET /api/v1/trips -> HTTP 200 [] + Set-Cookie trip_session: PASS
+GET /private -> HTTP 404: PASS
+Test SQLite file initialized: PASS

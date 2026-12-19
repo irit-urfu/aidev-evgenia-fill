@@ -1,4 +1,4 @@
-import { getTripDays } from './trip-date-range.ts';
+import { validateTripDay } from './validate-trip-day.ts';
 import type { Trip } from './trip.ts';
 import { InvalidPlaceInputError } from './invalid-place-input-error.ts';
 import { InvalidVisitInputError } from './invalid-visit-input-error.ts';
@@ -18,6 +18,10 @@ export interface Visit {
   placeId: string;
   date: string;
   position: number;
+}
+
+export interface VisitView extends Visit {
+  place: Place;
 }
 
 export interface VisitInput {
@@ -51,17 +55,10 @@ export function validateVisitInput(value: unknown, trip: Trip): VisitInput {
   if (hasId === hasPlace) {
     throw new InvalidVisitInputError('place');
   }
-  if (typeof input.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(input.date)) {
+  if (typeof input.date !== 'string') {
     throw new InvalidVisitInputError('date');
   }
-  try {
-    getTripDays(input.date, input.date);
-  } catch {
-    throw new InvalidVisitInputError('date');
-  }
-  if (input.date < trip.startDate || input.date > trip.endDate) {
-    throw new InvalidVisitInputError('date');
-  }
+  validateTripDay(input.date, trip);
   if (hasId) {
     if (typeof input.placeId !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(input.placeId)) {
       throw new InvalidVisitInputError('place');

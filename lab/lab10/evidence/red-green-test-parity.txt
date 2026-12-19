@@ -1,0 +1,2 @@
+git diff --exit-code 29f26f3 HEAD -- server/tests/mvp-completion.test.mjs
+Exit 0: исходные приёмочные тесты C-01–C-14 не менялись после красного коммита.

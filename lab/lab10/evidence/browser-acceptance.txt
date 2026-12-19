@@ -1,0 +1,6 @@
+С-1–С-4: создание, выбор места, порядок, удаление, конфликт, повторное открытие: OK
+Повторное открытие в новом документе с той же сессией: OK
+Viewport 320px: scrollWidth=320px
+Viewport 390px: scrollWidth=390px
+Viewport 1440px: scrollWidth=1440px
+Browser JS errors: 0
