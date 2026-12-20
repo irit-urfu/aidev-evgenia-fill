@@ -223,6 +223,24 @@ export class SqliteTripRepository {
     }
   }
 
+  deleteTrip(sessionId: string, id: string): boolean {
+    this.database.exec('BEGIN IMMEDIATE');
+    try {
+      if (!this.getTrip(sessionId, id)) {
+        this.database.exec('ROLLBACK');
+        return false;
+      }
+      this.database.prepare('DELETE FROM visits WHERE trip_id = ?').run(id);
+      this.database.prepare('DELETE FROM places WHERE trip_id = ?').run(id);
+      this.database.prepare('DELETE FROM trips WHERE id = ? AND session_id = ?').run(id, sessionId);
+      this.database.exec('COMMIT');
+      return true;
+    } catch (error) {
+      this.database.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
   updateTrip(sessionId: string, id: string, input: TripInput): Trip | null {
     this.database.exec('BEGIN IMMEDIATE');
     try {

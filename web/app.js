@@ -26,7 +26,7 @@ function header(kicker, title, lead = '') {
 }
 
 function tripsPage() {
-  const cards = state.trips.map(item => `<button type="button" class="card trip-card" data-action="open" data-id="${html(item.id)}"><span class="badge">Поездка</span><h3>${html(item.name)}</h3><p class="meta">${html(item.destination || 'Без направления')} · ${html(dateShort(item.startDate))} — ${html(dateShort(item.endDate))}</p><span class="btn btn-quiet">Открыть план →</span></button>`).join('');
+  const cards = state.trips.map(item => `<div class="card trip-card"><span class="badge">Поездка</span><h3>${html(item.name)}</h3><p class="meta">${html(item.destination || 'Без направления')} · ${html(dateShort(item.startDate))} — ${html(dateShort(item.endDate))}</p><div class="trip-card-actions"><button type="button" class="btn btn-quiet" data-action="open" data-id="${html(item.id)}">Открыть план →</button><button type="button" class="btn btn-danger btn-small" data-action="delete-trip" data-id="${html(item.id)}" aria-label="Удалить поездку ${html(item.name)}">Удалить</button></div></div>`).join('');
   const empty = `<div class="empty"><div class="empty-icon">✳</div><h2>Пока нет поездок</h2><p class="meta">Создайте поездку, чтобы распределить места по дням</p><button class="btn btn-primary" data-action="new-trip">Новая поездка</button></div>`;
   const content = state.error
     ? `${errorHtml()}<button class="btn btn-secondary" data-action="reload">Повторить</button>`
@@ -150,13 +150,29 @@ async function deleteVisit(id) {
   finally { state.saving = false; render(); }
 }
 
+async function deleteTrip(id) {
+  const trip = state.trips.find(item => item.id === id);
+  if (!trip) return;
+  if (!window.confirm(`Удалить поездку «${trip.name}»? Все места и посещения будут удалены без возможности восстановления.`)) return;
+  state.saving = true; state.error = ''; state.retry = null; render();
+  try {
+    await request(`${api}/${id}`, 'DELETE');
+    await loadTrips();
+  } catch {
+    state.error = 'Не удалось удалить поездку';
+    state.retry = { action: 'delete-trip', id };
+    state.saving = false;
+    render();
+  }
+}
+
 root.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button || state.saving) return;
   const { action, id, date } = button.dataset;
   if (action === 'reload' || action === 'back') void loadTrips();
   if (action === 'retry-trip') void loadTrip(state.requestedTripId);
-  if (action === 'retry-action' && state.retry) { const retry = state.retry; state.retry = null; if (retry.action === 'move') void moveVisit(retry.id, retry.direction); if (retry.action === 'delete') void deleteVisit(retry.id); }
+  if (action === 'retry-action' && state.retry) { const retry = state.retry; state.retry = null; if (retry.action === 'move') void moveVisit(retry.id, retry.direction); if (retry.action === 'delete') void deleteVisit(retry.id); if (retry.action === 'delete-trip') void deleteTrip(retry.id); }
   if (action === 'new-trip') { state.view = 'new'; state.error = ''; state.fields = {}; render(); }
   if (action === 'open') { state.date = ''; void loadTrip(id); }
   if (action === 'day') { state.date = date; state.error = ''; state.retry = null; render(); }
@@ -165,6 +181,7 @@ root.addEventListener('click', event => {
   if (action === 'cancel') { state.error = ''; state.fields = {}; state.view = state.trip && (state.view === 'edit' || state.view === 'add') ? 'plan' : 'list'; render(); }
   if (action === 'up' || action === 'down') void moveVisit(id, action === 'up' ? -1 : 1);
   if (action === 'delete') void deleteVisit(id);
+  if (action === 'delete-trip') void deleteTrip(id);
 });
 
 root.addEventListener('change', event => {

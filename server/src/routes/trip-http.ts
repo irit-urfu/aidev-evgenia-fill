@@ -138,6 +138,16 @@ export function createTripServer(databasePath: string): Server {
       }
 
       const match = /^\/api\/v1\/trips\/([0-9a-f-]{36})$/.exec(path);
+      if (match && request.method === 'DELETE') {
+        const sessionId = sessionForRequest(request, response, repository);
+        if (!repository.deleteTrip(sessionId, match[1])) {
+          sendJson(response, 404, { error: { code: 'NOT_FOUND', message: 'Не найдено' } });
+          return;
+        }
+        response.writeHead(204);
+        response.end();
+        return;
+      }
       if (match && request.method === 'PATCH') {
         const sessionId = sessionForRequest(request, response, repository);
         const existing = repository.getTrip(sessionId, match[1]);
