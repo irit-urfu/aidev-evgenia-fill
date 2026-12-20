@@ -15,7 +15,7 @@
 | `POST` | `/trips` | `201 Trip` | 400,422,500 | FR-2.1/2.2/2.3 |
 | `GET` | `/trips/{tripId}` | `200 TripDetail` с `days[].visits[]` | 404,500 | FR-1.4/2.6/5.7 |
 | `PATCH` | `/trips/{tripId}` | `200 Trip` | 400,404,409,422,500 | FR-2.3/2.4 |
-| `DELETE` | `/trips/{tripId}` | `204` без тела | 404,500 | FR-2.5 (вне MVP) |
+| `DELETE` | `/trips/{tripId}` | `204` без тела | 404,500 | FR-2.5 |
 | `GET` | `/trips/{tripId}/places` | `200 {places: Place[]}` | 404,500 | FR-4.5 |
 | `POST` | `/trips/{tripId}/visits` | `201 {place:Place, visit:Visit}` | 400,404,422,500 | FR-4.4/4.5/5.1/5.2 |
 | `GET` | `/trips/{tripId}/days/{date}/visits` | `200 {visits: VisitView[]}` | 404,422,500 | FR-5.7 |

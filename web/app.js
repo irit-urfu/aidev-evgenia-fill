@@ -155,15 +155,9 @@ async function deleteTrip(id) {
   if (!trip) return;
   if (!window.confirm(`Удалить поездку «${trip.name}»? Все места и посещения будут удалены без возможности восстановления.`)) return;
   state.saving = true; state.error = ''; state.retry = null; render();
-  try {
-    await request(`${api}/${id}`, 'DELETE');
-    await loadTrips();
-  } catch {
-    state.error = 'Не удалось удалить поездку';
-    state.retry = { action: 'delete-trip', id };
-    state.saving = false;
-    render();
-  }
+  try { await request(`${api}/${id}`, 'DELETE'); await loadTrips(); }
+  catch { state.error = 'Не удалось удалить поездку'; state.retry = { action: 'delete-trip', id }; }
+  finally { state.saving = false; render(); }
 }
 
 root.addEventListener('click', event => {
