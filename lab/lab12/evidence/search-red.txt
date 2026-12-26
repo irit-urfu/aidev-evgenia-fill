@@ -1,0 +1,566 @@
+test_01_matches_substring_trimmed_and_case_insensitive_in_original_order (__main__.SearchAcceptanceTests.test_01_matches_substring_trimmed_and_case_insensitive_in_original_order) ... FAIL
+test_02_clearing_query_restores_all_cards (__main__.SearchAcceptanceTests.test_02_clearing_query_restores_all_cards) ... FAIL
+test_03_no_matches_has_its_own_message_and_reset (__main__.SearchAcceptanceTests.test_03_no_matches_has_its_own_message_and_reset) ... FAIL
+test_04_no_trips_is_not_a_search_miss (__main__.SearchAcceptanceTests.test_04_no_trips_is_not_a_search_miss) ... ok
+test_05_load_error_is_not_a_search_miss (__main__.SearchAcceptanceTests.test_05_load_error_is_not_a_search_miss) ... ok
+test_06_input_keeps_keyboard_focus_and_does_not_reload_list (__main__.SearchAcceptanceTests.test_06_input_keeps_keyboard_focus_and_does_not_reload_list) ... FAIL
+test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) ... 
+  test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) (width=320) ... FAIL
+  test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) (width=390) ... FAIL
+  test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) (width=1440) ... FAIL
+test_08_open_and_delete_buttons_still_work (__main__.SearchAcceptanceTests.test_08_open_and_delete_buttons_still_work) ... ok
+
+======================================================================
+FAIL: test_01_matches_substring_trimmed_and_case_insensitive_in_original_order (__main__.SearchAcceptanceTests.test_01_matches_substring_trimmed_and_case_insensitive_in_original_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 103, in test_01_matches_substring_trimmed_and_case_insensitive_in_original_order
+    self.search().fill("  кАз  ")
+    ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+  - text: Место для ваших планов
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+======================================================================
+FAIL: test_02_clearing_query_restores_all_cards (__main__.SearchAcceptanceTests.test_02_clearing_query_restores_all_cards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 108, in test_02_clearing_query_restores_all_cards
+    self.search().fill("Москва")
+    ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+  - text: Место для ваших планов
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+======================================================================
+FAIL: test_03_no_matches_has_its_own_message_and_reset (__main__.SearchAcceptanceTests.test_03_no_matches_has_its_own_message_and_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 115, in test_03_no_matches_has_its_own_message_and_reset
+    self.search().fill("несуществующий маршрут")
+    ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+  - text: Место для ваших планов
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+======================================================================
+FAIL: test_06_input_keeps_keyboard_focus_and_does_not_reload_list (__main__.SearchAcceptanceTests.test_06_input_keeps_keyboard_focus_and_does_not_reload_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 136, in test_06_input_keeps_keyboard_focus_and_does_not_reload_list
+    field = self.search()
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+  - text: Место для ваших планов
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+======================================================================
+FAIL: test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) (width=320)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 149, in test_07_search_field_fits_small_and_large_viewports
+    expect(self.search()).to_be_visible()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+======================================================================
+FAIL: test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 149, in test_07_search_field_fits_small_and_large_viewports
+    expect(self.search()).to_be_visible()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+======================================================================
+FAIL: test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) (width=1440)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 149, in test_07_search_field_fits_small_and_large_viewports
+    expect(self.search()).to_be_visible()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/Desktop/уник/aidev-evgenia-fill/lab/lab12/search_acceptance.py", line 95, in search
+    expect(field).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/evgeniavolkova/punktir-lab12-venv/lib/python3.15/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_label(re.compile(r"поиск", re.IGNORECASE)) with timeout 1200ms
+  - waiting for get_by_label(re.compile(r"поиск", re.IGNORECASE))
+
+Aria snapshot:
+- link "Перейти к содержимому":
+  - /url: "#main"
+- banner:
+  - link "Пунктир — к списку поездок":
+    - /url: /
+    - text: ПУНКТИР .
+  - text: Место для ваших планов
+- main:
+  - paragraph: Ваши путешествия
+  - heading "Путешествие начинается с плана" [level=1]
+  - paragraph: Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.
+  - button "+ Новая поездка"
+  - heading "Мои поездки" [level=2]
+  - paragraph: Все ваши планы в текущей сессии
+  - text: Поездка
+  - heading "КАЗАНЬ на выходные" [level=3]
+  - paragraph: Казань · 7 нояб. — 9 нояб.
+  - button "Открыть план →"
+  - button "Удалить поездку КАЗАНЬ на выходные": Удалить
+  - text: Поездка
+  - heading "Альбина в Москве" [level=3]
+  - paragraph: Москва · 1 дек. — 4 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Альбина в Москве": Удалить
+  - text: Поездка
+  - heading "Поездка в Казань" [level=3]
+  - paragraph: Казань · 10 дек. — 12 дек.
+  - button "Открыть план →"
+  - button "Удалить поездку Поездка в Казань": Удалить
+- contentinfo: Планируйте дни, а не дорогу. Данные доступны в текущей сессии браузера
+
+----------------------------------------------------------------------
+Ran 8 tests in 14.171s
+
+FAILED (failures=7)
