@@ -1,6 +1,6 @@
 const root = document.querySelector('#app');
 const api = '/api/v1/trips';
-const state = { view: 'list', trips: [], trip: null, places: [], date: '', mode: 'new', loading: false, saving: false, error: '', affected: [], fields: {}, retry: null, requestedTripId: '' };
+const state = { view: 'list', trips: [], trip: null, places: [], date: '', mode: 'new', loading: false, saving: false, error: '', affected: [], fields: {}, retry: null, requestedTripId: '', searchQuery: '' };
 
 function html(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -25,12 +25,19 @@ function header(kicker, title, lead = '') {
   return `<p class="kicker">${html(kicker)}</p><h1>${html(title)}</h1>${lead ? `<p class="lead">${html(lead)}</p>` : ''}`;
 }
 
+function tripResults() {
+  if (!state.trips.length) return `<div class="empty"><div class="empty-icon">✳</div><h2>Пока нет поездок</h2><p class="meta">Создайте поездку, чтобы распределить места по дням</p><button class="btn btn-primary" data-action="new-trip">Новая поездка</button></div>`;
+  const query = state.searchQuery.trim().toLocaleLowerCase('ru-RU');
+  const matches = state.trips.filter(item => item.name.toLocaleLowerCase('ru-RU').includes(query));
+  if (!matches.length) return `<div class="empty"><h2>Поездки не найдены</h2><p class="meta">Попробуйте другое название или сбросьте поиск</p><button type="button" class="btn btn-secondary" data-action="clear-search">Сбросить поиск</button></div>`;
+  return `<div class="trip-grid">${matches.map(item => `<div class="card trip-card"><span class="badge">Поездка</span><h3>${html(item.name)}</h3><p class="meta">${html(item.destination || 'Без направления')} · ${html(dateShort(item.startDate))} — ${html(dateShort(item.endDate))}</p><div class="trip-card-actions"><button type="button" class="btn btn-quiet" data-action="open" data-id="${html(item.id)}">Открыть план →</button><button type="button" class="btn btn-danger btn-small" data-action="delete-trip" data-id="${html(item.id)}" aria-label="Удалить поездку ${html(item.name)}">Удалить</button></div></div>`).join('')}</div>`;
+}
+
 function tripsPage() {
-  const cards = state.trips.map(item => `<div class="card trip-card"><span class="badge">Поездка</span><h3>${html(item.name)}</h3><p class="meta">${html(item.destination || 'Без направления')} · ${html(dateShort(item.startDate))} — ${html(dateShort(item.endDate))}</p><div class="trip-card-actions"><button type="button" class="btn btn-quiet" data-action="open" data-id="${html(item.id)}">Открыть план →</button><button type="button" class="btn btn-danger btn-small" data-action="delete-trip" data-id="${html(item.id)}" aria-label="Удалить поездку ${html(item.name)}">Удалить</button></div></div>`).join('');
-  const empty = `<div class="empty"><div class="empty-icon">✳</div><h2>Пока нет поездок</h2><p class="meta">Создайте поездку, чтобы распределить места по дням</p><button class="btn btn-primary" data-action="new-trip">Новая поездка</button></div>`;
+  const search = state.trips.length ? `<div class="field trip-search-field"><label for="trip-search">Поиск поездок</label><input id="trip-search" class="input" type="search" value="${html(state.searchQuery)}" placeholder="Название поездки" autocomplete="off"></div>` : '';
   const content = state.error
     ? `${errorHtml()}<button class="btn btn-secondary" data-action="reload">Повторить</button>`
-    : `<div class="page-top"><div><h2>Мои поездки</h2><p class="meta">Все ваши планы в текущей сессии</p></div></div>${cards ? `<div class="trip-grid">${cards}</div>` : empty}`;
+    : `<div class="page-top"><div><h2>Мои поездки</h2><p class="meta">Все ваши планы в текущей сессии</p></div>${search}</div><div id="trip-results">${tripResults()}</div>`;
   return `<div class="hero"><div>${header('Ваши путешествия', 'Путешествие начинается с плана', 'Соберите места по дням, расставьте их в нужном порядке и возвращайтесь к плану в любой момент текущей сессии.')}<button class="btn btn-primary" data-action="new-trip">+ Новая поездка</button></div><div class="hero-art" aria-hidden="true"><span class="large-star">✳</span></div></div>${content}`;
 }
 
@@ -165,6 +172,7 @@ root.addEventListener('click', event => {
   if (!button || state.saving) return;
   const { action, id, date } = button.dataset;
   if (action === 'reload' || action === 'back') void loadTrips();
+  if (action === 'clear-search') { state.searchQuery = ''; render(); root.querySelector('#trip-search')?.focus(); }
   if (action === 'retry-trip') void loadTrip(state.requestedTripId);
   if (action === 'retry-action' && state.retry) { const retry = state.retry; state.retry = null; if (retry.action === 'move') void moveVisit(retry.id, retry.direction); if (retry.action === 'delete') void deleteVisit(retry.id); if (retry.action === 'delete-trip') void deleteTrip(retry.id); }
   if (action === 'new-trip') { state.view = 'new'; state.error = ''; state.fields = {}; render(); }
@@ -176,6 +184,13 @@ root.addEventListener('click', event => {
   if (action === 'up' || action === 'down') void moveVisit(id, action === 'up' ? -1 : 1);
   if (action === 'delete') void deleteVisit(id);
   if (action === 'delete-trip') void deleteTrip(id);
+});
+
+root.addEventListener('input', event => {
+  if (event.target.id !== 'trip-search') return;
+  state.searchQuery = event.target.value;
+  const results = root.querySelector('#trip-results');
+  if (results) results.innerHTML = tripResults();
 });
 
 root.addEventListener('change', event => {
