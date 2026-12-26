@@ -15,6 +15,7 @@
 | `POST` | `/trips` | `201 Trip` | 400,422,500 | FR-2.1/2.2/2.3 |
 | `GET` | `/trips/{tripId}` | `200 TripDetail` с `days[].visits[]` | 404,500 | FR-1.4/2.6/5.7 |
 | `PATCH` | `/trips/{tripId}` | `200 Trip` | 400,404,409,422,500 | FR-2.3/2.4 |
+| `DELETE` | `/trips/{tripId}` | `204` без тела | 404,500 | FR-2.5 |
 | `GET` | `/trips/{tripId}/places` | `200 {places: Place[]}` | 404,500 | FR-4.5 |
 | `POST` | `/trips/{tripId}/visits` | `201 {place:Place, visit:Visit}` | 400,404,422,500 | FR-4.4/4.5/5.1/5.2 |
 | `GET` | `/trips/{tripId}/days/{date}/visits` | `200 {visits: VisitView[]}` | 404,422,500 | FR-5.7 |
@@ -34,6 +35,8 @@
 ```
 
 Состояние поездки и посещения при ошибке не меняются. Перенос выполняется вручную: новое посещение того же места в нужный день → удаление старого → повтор PATCH.
+
+`DELETE /trips/{tripId}` удаляет поездку текущей сессии вместе со всеми её местами и посещениями. Для чужого или неизвестного ID — 404. Успешный ответ пустой (`204`).
 
 `Place`: `{id,tripId,name,address?}`. Имена могут совпадать, идентичность задаёт `id`. `POST /visits`: `{date,place:{name,address?}}` (новое Place + Visit атомарно) **или** `{date,placeId}` (повтор существующего Place). Ровно одна форма; дата должна входить в поездку, иначе `422 INVALID_VISIT_DATE`; пустое имя — `422 INVALID_PLACE_NAME`; неизвестное/чужое Place — `404`. `Visit`: `{id,placeId,date,position}`.
 
