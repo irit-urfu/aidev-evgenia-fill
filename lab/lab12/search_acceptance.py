@@ -105,7 +105,7 @@ class SearchAcceptanceTests(unittest.TestCase):
 
     def test_02_clearing_query_restores_all_cards(self):
         self.visit()
-        self.search().fill("Москва")
+        self.search().fill("Москве")
         self.assertEqual(self.trip_names(), ["Альбина в Москве"])
         self.search().fill("")
         self.assertEqual(self.trip_names(), [trip["name"] for trip in TRIPS])
