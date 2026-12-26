@@ -1,0 +1,19 @@
+{
+  "name": "punktir-travel-planner",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test server/tests/*.test.mjs",
+    "typecheck": "tsc -p server/tsconfig.json --noEmit",
+    "check": "npm run typecheck && npm run ui:syntax && npm test",
+    "start": "node --experimental-strip-types server/start.mjs",
+    "ui:syntax": "node --check web/app.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

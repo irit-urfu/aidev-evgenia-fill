@@ -1,0 +1,2 @@
+Python client: create, leap days, foreign-session 404 — PASS
+Python client: reopen persisted SQLite after server restart — PASS

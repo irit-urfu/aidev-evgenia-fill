@@ -1,0 +1,2 @@
+5/5: trip, new place, reuse place, day projection, session isolation
+2/2: persisted place and two visits after process restart
