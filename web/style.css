@@ -40,6 +40,7 @@ h3 { font-size:18px; }
 .btn-small { font-size:14px; padding:8px 12px; min-height:44px; }
 .btn-danger { color:#9b372b; background:#fff5f1; border-color:#ead6d0; }
 .btn-quiet { border:0; color:var(--teal); background:transparent; padding-inline:0; }
+.trip-search-field { width:min(360px,100%); margin-bottom:0; }
 .trip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:16px; }
 .trip-card { text-align:left; width:100%; min-height:165px; border:1px solid var(--line); transition:border .15s,transform .15s; display:flex; flex-direction:column; }
 .trip-card:hover { border-color:var(--teal); transform:translateY(-2px); }

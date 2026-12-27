@@ -1,0 +1,15 @@
+Исходная проверка распакованного архива пользователя в изолированной среде.
+Node.js v22.16.0.
+
+Команда: tsc -p server/tsconfig.json --noEmit
+Код выхода: 0
+Вывод: пусто
+
+Команда: node --check web/app.js
+Код выхода: 0
+Вывод: пусто
+
+Команда: node --experimental-strip-types --test server/tests/*.test.mjs
+Код выхода: 0
+Результат: 53 tests, 53 pass, 0 fail
+Полный вывод: baseline-node-tests.txt

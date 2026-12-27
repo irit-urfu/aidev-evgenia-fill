@@ -1,0 +1,13 @@
+test_01_matches_substring_trimmed_and_case_insensitive_in_original_order (__main__.SearchAcceptanceTests.test_01_matches_substring_trimmed_and_case_insensitive_in_original_order) ... ok
+test_02_clearing_query_restores_all_cards (__main__.SearchAcceptanceTests.test_02_clearing_query_restores_all_cards) ... ok
+test_03_no_matches_has_its_own_message_and_reset (__main__.SearchAcceptanceTests.test_03_no_matches_has_its_own_message_and_reset) ... ok
+test_04_no_trips_is_not_a_search_miss (__main__.SearchAcceptanceTests.test_04_no_trips_is_not_a_search_miss) ... ok
+test_05_load_error_is_not_a_search_miss (__main__.SearchAcceptanceTests.test_05_load_error_is_not_a_search_miss) ... ok
+test_06_input_keeps_keyboard_focus_and_does_not_reload_list (__main__.SearchAcceptanceTests.test_06_input_keeps_keyboard_focus_and_does_not_reload_list) ... ok
+test_07_search_field_fits_small_and_large_viewports (__main__.SearchAcceptanceTests.test_07_search_field_fits_small_and_large_viewports) ... ok
+test_08_open_and_delete_buttons_still_work (__main__.SearchAcceptanceTests.test_08_open_and_delete_buttons_still_work) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.214s
+
+OK
